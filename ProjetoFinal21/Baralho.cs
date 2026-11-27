@@ -12,16 +12,18 @@ namespace ProjetoFinal21
         private List<Carta> cartas;
         private Random rd = new Random();
         private string[] tipos = { "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K" };
+        private string[] naipes = { "copas", "ouros", "paus", "espadas" };
 
         public Baralho()
         {
             cartas = new List<Carta>();
-            
-           for(int i = 0; i < 4; i++)
+
+          
+            foreach (string n in naipes)
             {
                 foreach (string t in tipos)
                 {
-                    Carta c = new Carta(t);
+                    Carta c = new Carta(t, n);
                     cartas.Add(c);
                 }
             }
@@ -45,10 +47,29 @@ namespace ProjetoFinal21
 
         public Carta RetiraCarta(Carta c)
         {
-            // tirar sempre a primeira do baralho igual a um baralho real
+    
             Carta removida = cartas[0];
             cartas.RemoveAt(0);
             return removida;
+        }
+
+
+        public int QuantidadeCartas
+        {
+            get
+            {
+                return cartas.Count;
+            }
+        }
+
+
+        public Carta RetiraCarta()
+        {
+            if (cartas.Count == 0)
+            {
+                throw new InvalidOperationException("Não há mais cartas no baralho.");
+            }
+            return RetiraCarta(cartas[0]);
         }
 
 

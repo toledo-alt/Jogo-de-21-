@@ -8,4 +8,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <!-- Copia as imagens da pasta Cartas para junto do .exe -->
+  <ItemGroup>
+    <None Update="Cartas\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

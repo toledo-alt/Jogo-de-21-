@@ -33,18 +33,28 @@ namespace ProjetoFinal21
 
         public void AtualizaPontos()
         {
+            
             pontos = 0;
             foreach (Carta c in mao)
             {
-                if(c.Valor + pontos >21 && c.Tipo == "A")
-                {
-                    c.Valor = 1;
-                }
-                else if (c.Tipo == "A")
+                if (c.Tipo == "A")
                 {
                     c.Valor = 11;
                 }
                 pontos += c.Valor;
+            }
+
+            foreach (Carta c in mao)
+            {
+                if (pontos <= 21)
+                {
+                    break;
+                }
+                if (c.Tipo == "A")
+                {
+                    c.Valor = 1;
+                    pontos -= 10;
+                }
             }
         }
 
@@ -54,6 +64,24 @@ namespace ProjetoFinal21
         {
             mao.Add(carta);
             AtualizaPontos();
+        }
+
+        
+        public int Pontos
+        {
+            get
+            {
+                return pontos;
+            }
+        }
+
+ 
+        public IReadOnlyList<Carta> Mao
+        {
+            get
+            {
+                return mao.AsReadOnly();
+            }
         }
 
         

@@ -56,9 +56,36 @@ namespace ProjetoFinal21
             }
         }
 
-        public Carta(string Tipo)
+     
+       
+        private string naipe = "";
+
+        public string Naipe
+        {
+            get
+            {
+                return naipe;
+            }
+
+            set
+            {
+                List<string> naipesValidos = new List<string> { "copas", "ouros", "paus", "espadas" };
+
+                if (naipesValidos.Contains(value))
+                {
+                    naipe = value;
+                }
+                else
+                {
+                    throw new ArgumentException("Naipe inválido para a carta.");
+                }
+            }
+        }
+
+        public Carta(string Tipo, string Naipe)
         {
             this.Tipo = Tipo;
+            this.Naipe = Naipe;
             this.Valor = ColocaValor(Tipo);
         }
 

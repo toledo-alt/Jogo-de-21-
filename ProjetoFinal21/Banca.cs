@@ -18,6 +18,19 @@ namespace ProjetoFinal21
             pontos = 0;
         }
 
+
+        public bool DevePedirCarta(int pontosJogador)
+        {
+            if (Pontos < pontosJogador)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
      
 
 
